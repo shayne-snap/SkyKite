@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Point. Speak. Done.（指哪说哪，即刻完成）</strong><br/>
-  纯 Swift 打造的开源原生 macOS AI 桌面助手——看得见屏幕、听得懂语音、既能指路也能代劳。
+  <strong>OpenAI Skydive 的纯 Swift 开源 macOS 替代方案。Point. Speak. Done.（指哪说哪，即刻完成）</strong><br/>
+  看得见屏幕、听得懂语音、既能指路也能代劳——还支持不抢鼠标的单应用后台操控。
 </p>
 
 <p align="center">
@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/shayne-snap/SkyKite/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shayne-snap/SkyKite/ci.yml?branch=main&style=flat-square&logo=github&label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-15171C?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
   <img src="https://img.shields.io/badge/Swift-6-F2543B?style=flat-square&logo=swift&logoColor=white" alt="Swift 6" />
   <img src="https://img.shields.io/badge/Runtime-无%20Electron%20%C2%B7%20无%20Python-1FA971?style=flat-square" alt="无 Electron 无 Python" />

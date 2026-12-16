@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Point. Speak. Done.</strong><br/>
-  An open-source, pure-Swift native macOS AI desktop agent — watches your screen, guides you, and acts without getting in the way.
+  <strong>A pure-Swift, open-source alternative to OpenAI Skydive for macOS. Point. Speak. Done.</strong><br/>
+  Watches your screen, guides you, and acts without getting in the way — including hands-free single-app background control.
 </p>
 
 <p align="center">
@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/shayne-snap/SkyKite/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shayne-snap/SkyKite/ci.yml?branch=main&style=flat-square&logo=github&label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-15171C?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
   <img src="https://img.shields.io/badge/Swift-6-F2543B?style=flat-square&logo=swift&logoColor=white" alt="Swift 6" />
   <img src="https://img.shields.io/badge/Runtime-Zero%20Electron%20%C2%B7%20Zero%20Python-1FA971?style=flat-square" alt="Zero Electron Zero Python" />
