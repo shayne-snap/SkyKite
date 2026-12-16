@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/banner.png" alt="SkyKite — Point. Speak. Done. 纯 Swift 原生 macOS AI 桌面助手" width="100%" />
+  <img src="docs/banner.png" alt="SkyKite — Point. Speak. Done." width="100%" />
 </p>
 
 <p align="center">
-  <strong>OpenAI Skydive 的纯 Swift 开源 macOS 替代方案。Point. Speak. Done.（指哪说哪，即刻完成）</strong><br/>
-  看得见屏幕、听得懂语音、既能指路也能代劳——还支持不抢鼠标的单应用后台操控。
+  <strong>OpenAI Skydive 的开源 macOS 替代方案。Point. Speak. Done.（指哪说哪，即刻完成）</strong><br/>
+  一款轻快、不打扰的 Mac 桌面助手——看得见屏幕、听得懂语音，帮你做事也不抢你的鼠标。
 </p>
 
 <p align="center">
@@ -14,78 +14,51 @@
 <p align="center">
   <a href="https://github.com/shayne-snap/SkyKite/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shayne-snap/SkyKite/ci.yml?branch=main&style=flat-square&logo=github&label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-15171C?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
-  <img src="https://img.shields.io/badge/Swift-6-F2543B?style=flat-square&logo=swift&logoColor=white" alt="Swift 6" />
-  <img src="https://img.shields.io/badge/Runtime-无%20Electron%20%C2%B7%20无%20Python-1FA971?style=flat-square" alt="无 Electron 无 Python" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5A606C?style=flat-square" alt="MIT License" /></a>
 </p>
 
 ---
 
-**SkyKite** 是一款轻量、单进程的 **原生 macOS 开源 AI 控屏助手**，100% 基于 SwiftUI、AppKit、`ScreenCaptureKit`、Accessibility 与 `URLSession` 构建。无需 Electron、无需 Python 环境或本地后台代理——平时安静藏在菜单栏，唤醒时化作一枚轻盈的珊瑚橙折纸风筝为你指路或代操。
-
-## 为什么选择 SkyKite？
-
-相比常见“一启动就抢占全屏鼠标”或打包 Electron / Python 运行时的桌面 Agent，**SkyKite** 专注更克制、更原生的 macOS 体验：
+## 为什么好用
 
 <table>
   <tr>
     <td width="52%" valign="top">
-      <strong>限定只操作单个 App（视野与权限隔离）</strong><br/>
-      在右上角作用域菜单里直接勾选任意一个运行中的应用（如 <code>Notes</code>、<code>Safari</code>、<code>Terminal</code>）。SkyKite 会按进程 PID 与启动时间绑定该应用，画面采集与点击输入都<strong>严格限制在这一个 App 内</strong>，其他窗口完全隐私、互不干扰。
+      <strong>1. 限定只操作某一个 App</strong><br/>
+      在菜单栏直接勾选单个应用（比如 <strong>备忘录</strong>、<strong>Safari</strong> 或 <strong>终端</strong>），SkyKite 只看、只操作这一个应用，桌面上的其他窗口完全私密、不受打扰。
     </td>
     <td width="48%" align="center">
-      <img src="docs/app-scope.png" alt="SkyKite 单应用作用域选择菜单" width="320" />
+      <img src="docs/app-scope.png" alt="在 SkyKite 中选择单个应用" width="310" />
     </td>
   </tr>
   <tr>
     <td width="52%" valign="top">
-      <strong>后台无打扰执行（不抢鼠标）</strong><br/>
-      锁定目标应用后，SkyKite 通过辅助功能与定向进程事件在后台完成输入和点击——<strong>不会抢占你的真实鼠标和焦点</strong>，你可以继续在别的窗口正常办公。
+      <strong>2. 后台干活，不抢你的鼠标</strong><br/>
+      不像传统控屏工具那样一运行就接管整台电脑，SkyKite 可以在你指定的应用里安静干活，<strong>你的鼠标照常用来处理其他工作</strong>。
     </td>
     <td width="48%" align="center">
-      <img src="docs/background-mode.png" alt="SkyKite 后台单应用模式执行中" width="320" />
+      <img src="docs/background-mode.png" alt="SkyKite 在 Notes 中后台执行" width="310" />
     </td>
   </tr>
   <tr>
     <td width="52%" valign="top">
-      <strong>全屏语音 / Live 与安全预演</strong><br/>
-      需要全屏协作时随时切回 <strong>All Screen</strong>，支持 <code>⌥Space</code> Gemini 多模态语音直传与 <strong>Live</strong> 实时对话，动一下鼠标或连按两下 <code>Esc</code> 立即接管；也可随时切换 <strong>Preview only</strong> 只画高亮框指路而不产生真实点击。
+      <strong>3. 语音、实时对话、打字都顺手</strong><br/>
+      按住 <code>⌥Space</code> 直接说话，打开 <strong>Live</strong> 边看屏幕边实时交流，或者敲一行字。需要跨应用全屏操作时，随时切回 <strong>All Screen</strong>。
     </td>
     <td width="48%" align="center">
-      <img src="docs/popover-dark.png" alt="SkyKite 菜单栏弹窗深色模式" width="320" />
+      <img src="docs/popover-dark.png" alt="SkyKite 深色模式菜单栏弹窗" width="310" />
     </td>
   </tr>
 </table>
 
-## 核心特性
-
-- **纯 Swift 单进程** — 启动极快、内存极低、macOS 原生质感，零外部运行时依赖。
-- **语音、Live 与文字三合一** — 支持输入指令、按住 **`⌥Space`** 说话（Gemini 原生多模态音频直传，跳过独立 STT），以及一键开启 **Live** 实时音视频对话。
-- **自由接入主流与本地模型** — 支持 **Google Gemini**（含 Gemini Live）、**OpenAI**（含 Realtime）、**Anthropic Claude**、**OpenRouter** 以及本地 **Ollama** 视觉模型。
-- **极简 2 项核心权限** — 只需 **屏幕录制** + **辅助功能**（语音时再按需授权麦克风），无需单独开启输入监控。
-
-## 更多界面
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/popover.png" alt="SkyKite 菜单栏弹窗（浅色）" width="340" /><br/>
-      <sub>菜单栏弹窗（浅色）</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/settings.png" alt="SkyKite 单页设置" width="340" /><br/>
-      <sub>简洁单页设置</sub>
-    </td>
-  </tr>
-</table>
+- **控制权永远在你手里** — 全屏操作时动一下鼠标或敲任意键立刻交还控制权；连按两下 `Esc` 立即急停；发送、删除、付款等敏感操作默认先问你确认。
+- **不给权限也能先体验** — 内置 **10s Demo** 与 **Preview only（仅预览）**，零权限也能先看它怎么规划、怎么在屏幕上画框指路。
+- **极简原生 Mac 体验** — 秒开不占内存，平时只留一枚小纸鸢在菜单栏，核心只需 **2 项系统权限**（屏幕录制 + 辅助功能）。
+- **自由选择模型** — 支持 **Gemini**、**OpenAI**、**Claude**、**OpenRouter** 以及本地 **Ollama**，API Key 只存在 macOS 钥匙串里，直连模型服务商。
 
 ## 快速开始
 
-### 环境要求
-- **macOS 14 (Sonoma)** 或更新版本
-- **Swift 6**（仅需 Command Line Tools，无需安装完整 Xcode，也无需 Python）
-
-### 构建与运行
+需要 **macOS 14+** 与命令行工具（`xcode-select --install`）。
 
 ```bash
 git clone https://github.com/shayne-snap/SkyKite.git
@@ -94,48 +67,60 @@ make app
 make open
 ```
 
-`make app` 会生成独立可运行的 `app/build/SkyKite.app`，并自动检测本机 `Developer ID` 或 `Apple Development` 证书签名，确保重新编译后系统权限不丢失。
+1. 点击菜单栏里的 **SkyKite** 珊瑚橙纸鸢图标。
+2. 想先看效果？点 **Try Demo** 零配置看 10 秒演示；准备开用时，填入 API Key 并开启 **屏幕录制** 和 **辅助功能** 即可。
+3. 输入一句话、按住 **`⌥Space`** 说话，或者点 **Live** 实时对话。
 
-### 首次使用
-1. 点击菜单栏中的 **SkyKite** 纸鸢图标。
-2. 授权前想先看效果？直接点卡片上的 **Try Demo**（或顶部 `All Screen ▾ → Run 10s Demo`），零权限、零 Key 体验 10 秒演示。
-3. 填入你的 API Key（仅保存在 macOS 登录钥匙串）并授予 **Screen Recording** 与 **Accessibility** 权限。
-4. 输入任务（支持 `↑/↓` 翻查最近指令）、按住 **`⌥Space`** 说话，或点 **Live** 实时交互。
+## 四种使用方式
 
-## 作用域说明
+| 模式 | 适合场景 |
+| :--- | :--- |
+| **Background（单应用后台）** | 让 SkyKite 在某一个应用里帮你干活，你继续在别的窗口正常办公、不抢鼠标。 |
+| **All Screen（全屏）** | 需要跨多个应用协同完成任务，随时动一下鼠键即可接管。 |
+| **Preview only（仅预览）** | 只在屏幕上高亮指路和展示计划步骤，绝不产生真实点击。 |
+| **10s Demo（离线演示）** | 无需 API Key 和系统权限，10 秒看懂玩法。 |
 
-| 作用域 | 可见画面 | 执行行为 |
-| :--- | :--- | :--- |
-| **All Screen** | 主显示器 | 使用真实鼠键操作；你一动鼠键立刻交还控制权 |
-| **Background** | 指定应用的窗口 | 通过辅助功能与定向事件在后台操作，不抢占系统光标 |
-| **Preview only** | 主显示器 | 仅调用模型规划并在屏幕高亮预览，不触发真实点击 |
-| **10s Demo** | 离线合成画面 | 内置固定脚本演示，无需 Key 与系统权限 |
+## 支持的模型
 
-## 架构说明
+- **Google Gemini** *（推荐）* — 综合体验最快，支持 `⌥Space` 语音直说与 **Gemini Live**。
+- **OpenAI** — 视觉控屏、语音输入与 **OpenAI Realtime**。
+- **Anthropic Claude** — 出色的屏幕理解与多步推理能力。
+- **OpenRouter** — 一个 Key 自由切换海量视觉模型。
+- **Ollama（本地）** — 完全离线在本地 Mac 上跑视觉模型，无需云端 Key。
 
-位于 [`app/`](app/Package.swift) 的纯 Swift 四层架构：
+## 界面一览
 
-- **`SkyKiteCore`** — 纯 Foundation 核心（命令解析、坐标映射、事件规划、安全策略、模型目录）。
-- **`SkyKiteAgent`** — 进程内 AI 规划引擎（SSE 流式调用、多模态音频直传、Gemini Live / OpenAI Realtime、视觉校验、AX 元素解析）。
-- **`SkyKiteClient`** — macOS 系统交互层（`ScreenCaptureKit` 采帧、辅助功能执行、`CGEvent` 注入、接管急停监听、珊瑚橙纸鸢悬浮伴侣）。
-- **`SkyKiteApp`** — 极简 SwiftUI + AppKit 菜单栏弹窗、单页设置与全局语音热键。
-
-## 开发命令
-
-```bash
-make test        # 运行完整 Swift 单元测试与离线集成测试
-make app-debug   # 快速构建 Debug 版 SkyKite.app
-make doctor      # 检查系统权限、显示器几何参数与键盘布局
-make demo        # 在终端运行离线脚本预演
-```
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/popover.png" alt="SkyKite 菜单栏弹窗" width="330" /><br/>
+      <sub>极简菜单栏弹窗</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/settings.png" alt="SkyKite 单页设置" width="330" /><br/>
+      <sub>清晰单页设置</sub>
+    </td>
+  </tr>
+</table>
 
 ## 隐私与安全
 
-- 所有模型请求均由 `SkyKite.app` 进程内直连你配置的模型提供商，无任何中转服务。
-- API Key 仅存放在 macOS 登录钥匙串（`ai.skykite.app`），绝不写入配置文件或日志。
-- 磁盘上不保存历史任务记录数据库。
+- **无任何中转服务器** — 所有请求直接从你的 Mac 发往你选择的模型服务商。
+- **仅存系统钥匙串** — API Key 保存在 macOS 登录钥匙串，不写明文文件。
+- **不落盘历史记录** — 磁盘上不保存截图或历史任务数据库。
 - 详见 [SECURITY.md](SECURITY.md)。
+
+<details>
+<summary>开发者命令</summary>
+
+```bash
+make test        # 运行完整测试套件
+make app-debug   # 快速构建调试版
+make doctor      # 检查系统权限与显示器信息
+```
+
+</details>
 
 ## 开源许可
 
-本项目采用 [MIT License](LICENSE) 开源。
+[MIT License](LICENSE)
