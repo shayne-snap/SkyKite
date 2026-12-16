@@ -1,0 +1,10 @@
+.DS_Store
+.scratch/
+*.log
+*.dmg
+*.zip
+*.xcworkspace/
+.swiftpm/
+app/.build/
+app/build/
+app/.swiftpm/
